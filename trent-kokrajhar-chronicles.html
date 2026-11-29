@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trent: The Kokrajhar Chronicles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&family=Literata:opsz,wght@7..72,400;7..72,600&family=Cormorant+Garamond:wght@600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#5e2620;--sk:#f3e3bd;--hl:#f0c14b;--paper:#efdcae;--panel:#e4cf9c;--ink:#2b1d12;--mute:#6e5a3c;--yel:#a8741a;--blu:#2f6b66;--red:#b3261e;--line:#c4a76a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.08rem/1.8 Literata,Georgia,serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:.6rem 1.2rem;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:Rubik,system-ui,sans-serif;font-size:.9rem}
+.bar b{font-weight:800}
+.bat{display:flex;align-items:center;gap:.5rem}
+.cell{position:relative;width:34px;height:16px;border:2px solid var(--ink);border-radius:5px;padding:1px}
+.cell::after{content:"";position:absolute;right:-5px;top:3px;width:3px;height:6px;background:var(--ink);border-radius:0 2px 2px 0}
+.cell i{display:block;height:100%;width:100%;background:var(--yel);border-radius:2px;transition:width .2s,background .2s}
+.cell.low i{background:var(--red)}
+button{font:inherit;font-family:Rubik,system-ui,sans-serif;background:none;color:inherit;border:1px solid var(--line);border-radius:6px;padding:.25rem .6rem;cursor:pointer}
+:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+header{max-width:900px;margin:0 auto;padding:4.5rem 1.4rem 2.5rem;display:grid;gap:2.5rem;grid-template-columns:1.3fr 1fr;align-items:center}
+h1{font:800 clamp(3.6rem,13vw,7.5rem)/.9 Rubik,system-ui,sans-serif;margin:0;color:var(--yel);letter-spacing:-.03em}
+.sub{font:500 clamp(1.2rem,3.5vw,1.7rem)/1.2 Rubik,system-ui,sans-serif;margin:.8rem 0 0}
+.tag{color:var(--mute);margin:1rem 0 0;font-style:italic}
+.lock{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:1.6rem 1.2rem;text-align:center;box-shadow:0 18px 40px -20px #000}
+.lock .t{font:800 3.4rem/1 Rubik,system-ui,sans-serif}
+.lock .d{color:var(--mute);margin:.2rem 0 1rem;font-size:.9rem}
+.lock .n{background:var(--bg);border-radius:12px;padding:.6rem .8rem;font-size:.9rem;text-align:left;margin-top:.5rem}
+.lock .n s{color:var(--red);text-decoration:none;font-family:Rubik,system-ui,sans-serif;font-weight:500}
+nav{max-width:900px;margin:0 auto;padding:0 1.4rem 2rem;display:flex;flex-wrap:wrap;gap:.5rem}
+nav a{text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:.3rem .9rem;font:500 .9rem Rubik,system-ui,sans-serif}
+nav a:hover{background:var(--yel);color:#1a1405;border-color:var(--yel)}
+main{max-width:680px;margin:0 auto;padding:0 1.4rem 4rem}
+section{padding-top:3.2rem}
+h2{font:800 clamp(1.8rem,5vw,2.6rem)/1.1 Rubik,system-ui,sans-serif;margin:0 0 1.4rem;padding-left:1rem;border-left:8px solid var(--blu)}
+section:nth-of-type(even) h2{border-color:var(--yel)}
+p{margin:0 0 1.1rem}
+p.say{margin-left:1.4rem;padding:.55rem 1rem;background:var(--panel);border-radius:4px 18px 18px 18px;display:block;width:fit-content;max-width:100%}
+ul{margin:0 0 1.2rem;padding:1rem 1.2rem 1rem 2.2rem;background:var(--panel);border-radius:14px;border:1px dashed var(--line)}
+li::marker{color:var(--yel)}
+p.big{font:800 1.5rem/1.3 Rubik,system-ui,sans-serif;color:var(--yel)}
+.end{text-align:center;font:800 2rem Rubik,system-ui,sans-serif;margin:3rem 0 0;color:var(--yel)}
+footer{text-align:center;color:var(--mute);padding:2rem 1rem 3rem;font-size:.9rem;border-top:1px solid var(--line)}
+body{background:repeating-linear-gradient(45deg,transparent 0 14px,rgba(255,255,255,.035) 14px 15px),var(--bg)}
+h1,h2,.sub,.big,.end,.lock .t{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700}
+h1{color:var(--hl);letter-spacing:0;display:flex;align-items:flex-start;gap:.8rem}
+.sub{font-size:clamp(1.4rem,4vw,2rem);color:var(--sk)}
+.seal{writing-mode:vertical-rl;background:var(--red);color:#f6e7c8;font:400 clamp(1.1rem,3vw,1.6rem)/1.15 "Ma Shan Zheng",serif;padding:.4rem .3rem;border-radius:3px;transform:rotate(4deg);margin-top:.5rem;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--red)}
+.bar,header,nav a,footer{color:var(--sk)}
+.cell{border-color:var(--sk)}.cell::after{background:var(--sk)}
+.tag{color:var(--sk);opacity:.8}
+nav a{border-color:var(--sk)}
+.lock{color:var(--ink);border-radius:6px;border:2px solid var(--line)}
+.lock .n{background:var(--paper);border-radius:4px}
+main{width:min(720px,calc(100% - 44px));max-width:none;margin:2.4rem auto 3.2rem;padding:3.5rem 2.4rem 4rem;position:relative;background:linear-gradient(90deg,rgba(80,50,10,.3),transparent 7%,transparent 93%,rgba(80,50,10,.3)),var(--paper);box-shadow:0 20px 50px -10px rgba(0,0,0,.6)}
+main::before,main::after{content:"";position:absolute;left:-22px;right:-22px;height:26px;border-radius:13px;background:linear-gradient(#3b1f12,#8a5a2e 45%,#3b1f12);box-shadow:0 4px 8px rgba(0,0,0,.45)}
+main::before{top:-16px}main::after{bottom:-16px}
+h2,section:nth-of-type(even) h2{border:0;border-bottom:1px solid var(--line);padding:0 0 .7rem;text-align:center}
+h2::after{content:"";display:block;width:36px;height:6px;margin:.6rem auto 0;background:var(--red)}
+p.say{background:transparent;border-radius:0;border-left:3px solid var(--red);margin-left:1rem;padding:.2rem .9rem;font-style:italic}
+@media(max-width:700px){header{grid-template-columns:1fr;padding-top:2.5rem}main{padding:3rem 1.3rem 3.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cell i{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar"><b>Trent</b><div class="bat"><span id="pct">13%</span><span class="cell" id="cell"><i id="fill"></i></span></div></div>
+<header>
+<div><h1>Trent<span class="seal" aria-hidden="true">特伦特</span></h1><p class="sub">The Kokrajhar Chronicles</p><p class="tag">A 2016 incident. Scroll to read: Trent’s phone drains as you go.</p></div>
+<div class="lock" aria-hidden="true"><div class="t">2:47</div><div class="d">Kokrajhar, Assam · 2016</div><div class="n"><s>Google Maps</s><br>No internet.</div><div class="n"><s>Phone</s><br>No network.</div></div>
+</header>
+<nav id="toc" aria-label="Chapters"></nav>
+<main id="story"></main>
+<footer>A fanfiction by Trent’s friend. The Parle-G of destiny awaits.</footer>
+<script>
+const C=[
+["Prologue: 2:47 PM",`Kokrajhar, Assam. 2016. 2:47 PM.
+A 17 year old, Trent was a specially abled dude from Kokrajhar.
+He had no military training, no survival experience, no knowledge of ancient history beyond whatever he vaguely remembered from school, and absolutely no business being in the Gobi Desert.
+Yet there he was.
+Standing in the middle of a desert, wearing jeans, a Bodoland T-shirt, and slippers.
+His entire survival inventory consisted of:
+- 1 × ₹20 Bisleri bottle (500ml, approximately 40% consumed)
+- 5 packets of Parle-G
+- his iPhone 16 at 13% battery
+- ₹240 in cash
+- A half-functioning sense of direction
+Trent looked around.
+“Bro. What the fuck.”
+There was no highway. No railway station. No civilization. Just sand, wind, mountains in the distance, and a suspiciously large number of horse tracks.
+He opened Google Maps.
+No internet.
+He tried calling his friend.
+No network.
+He sat down, opened a packet of Parle-G, and began contemplating whether eating all five packets immediately would be a good idea.
+It was not.`],
+["Chapter 1: The Horsemen",`At approximately 4 PM, Trent noticed dust clouds in the distance.
+Initially, he assumed it was a truck.
+Then he noticed the dust cloud had hundreds of individual shapes.
+Then he heard screaming.
+A cavalry force emerged from the horizon.
+Hundreds of horsemen. Leather armor. Bows. Spears. Banners. The whole thing looked like a history textbook had suddenly become a live-action event.
+Trent stood up.
+“Okay, either this is a historical reenactment with a ridiculous budget or I’m cooked.”
+The cavalry surrounded him.
+One soldier shouted something in Mongolian.
+Another pointed at Trent’s Bisleri bottle.
+Trent immediately held it up.
+“Water. Water. H2O, dihydrogen monoxide.”
+The soldiers looked confused.
+One horseman dismounted, inspected Trent’s shoes, his phone, and his Bisleri bottle.
+Then the commander arrived.
+A man with an intimidating presence, sharp eyes, and the energy of someone who had conquered half the known world.
+Genghis Khan.
+Trent’s brain experienced a system shutdown.
+He knew the name. Everyone knew the name.
+Genghis Khan stared at Trent.
+Trent stared back.
+After several seconds, Trent said:
+“Are you... Genghis Khan?”
+The interpreter translated.
+The Khan seemed mildly impressed that this strange man knew his name.
+Trent then made the worst possible decision of his life.
+He pulled out his phone.
+“Selfie?”`],
+["Chapter 2: The Khan’s IT Department",`Somehow, the selfie worked.
+Genghis Khan became fascinated with the phone.
+Trent showed him the camera.
+The Khan saw his own face.
+He immediately called three generals over.
+Within fifteen minutes, the Mongol Empire had decided Trent was either:
+- A wizard
+- A spy from a distant kingdom
+- A messenger from Tengri
+- A highly suspicious merchant
+Trent tried to explain the phone.
+“Basically, this is a communication device.”
+The interpreter struggled.
+Trent opened his gallery.
+He showed them a picture of a motorcycle.
+Then a picture of himself.
+Then a meme.
+The Mongols were particularly confused by the meme.
+Genghis Khan pointed at the pic of Trent.
+Trent nodded.
+“Yeah. That’s me, UwU.”
+The Khan said something to his generals. (which reminded Trent of the 67th Laura regiment)
+Trent learned later that he had just been assigned a position in the Mongol Empire.
+Chief of Strange Objects.
+His first task was to explain how the phone worked.
+His second task was to somehow explain why the phone had a picture of a man wearing lingerie.
+He failed both.`],
+["Chapter 3: The Parle-G Incident",`By sunset, Trent’s food supply had become a matter of national importance.
+He had five packets of Parle-G.
+The Mongols had never seen Parle-G.
+Trent opened a packet and ate one biscuit.
+A soldier watched.
+Trent offered him one.
+The soldier ate it.
+His eyes widened.
+He called another soldier.
+Soon, twelve Mongol warriors were standing in a circle around Trent, eating glucose biscuits.
+The Khan himself tried one.
+He paused.
+Looked at the biscuit.
+Looked at Trent.
+And said something.
+The interpreter translated:
+“Your empire has discovered a remarkable grain.”
+Trent, now emotionally attached to his remaining biscuits, said:
+“Yeah. It’s 5 rupees a pack, bro.”
+This information was translated poorly.
+The Khan apparently concluded that Parle-G was a rare food from a distant Indian kingdom, affordable only to the richest merchants.
+By the following morning, Trent had accidentally created a diplomatic crisis.
+Three Mongol generals wanted to know if Parle-G could be manufactured locally.
+One wanted to know if it was suitable for cavalry.
+Another wanted to know whether the biscuit could survive a siege.
+Trent just wanted to go home.`],
+["Chapter 4: The Mongol Empire’s First Group Chat",`Trent’s phone battery was now at 8%.
+He desperately tried to preserve it.
+But Genghis Khan had discovered the flashlight.
+The Khan was fascinated.
+He pointed it at the sky.
+Then at the horses.
+Then at a tent.
+Then he handed it to a general, who accidentally switched it off.
+Everyone panicked.
+Trent switched it back on.
+The entire camp cheered.
+Trent was now, unofficially:
+- A sorcerer
+- A royal engineer
+- A biscuit supplier
+- A suspicious foreigner
+- The guy who could make light appear from a metal rectangle
+That night, the Khan invited Trent to sit near the campfire.
+Trent had no idea what was being discussed.
+He just nodded occasionally.
+At one point, the Khan asked him about the future.
+Trent tried explaining:
+“Bro, in 800 years, you guys are gonna be in history books. Your empire is gonna be insane. Like, biggest contiguous land empire ever.”
+The interpreter translated.
+The Khan looked pleased.
+Then Trent added:
+“Also, people are gonna make memes about you.”
+The interpreter did not translate that.
+THANKFULLY.`],
+["Chapter 5: The Journey to the West",`Three days later, the Mongol camp encountered a wandering monk.
+A Chinese monk, travelling westward with a small group, carrying scriptures and accompanied by a strange collection of companions.
+Trent immediately recognized the situation.
+“Wait. Isn’t this the Journey to the West?”
+The monk was confused.
+Trent stared at the monkey-like warrior carrying a staff.
+“Sun Wukong?”
+The monkey stared at Trent.
+“Who is this mortal?”
+Trent whispered:
+“Bro, no way.”
+Apparently, time travel had not only taken him to the Mongol Empire but had also somehow thrown him into the same universe as Chinese mythology.
+Sun Wukong took an interest in Trent’s phone.
+He attempted to grab it.
+Trent refused.
+The Monkey King transformed into a fly.
+Trent screamed.
+Genghis Khan’s guards screamed.
+The monk remained calm.
+The situation deteriorated rapidly.
+After a brief argument involving a monkey, two Mongol generals, a confused monk, and a dying iPhone, Sun Wukong agreed to leave Trent alone.
+On one condition.
+He wanted the last packet of Parle-G.
+Trent looked at his food supply.
+Looked at the Monkey King.
+Looked at his future. (blank)
+And surrendered.`],
+["Chapter 6: The Great Desert Incident",`By the fifth day, Trent’s Bisleri was empty.
+His phone had died.
+His Parle-G supply was gone.
+He was now completely dependent on the Mongols.
+The Khan had become strangely fond of him.
+Trent had taught the soldiers a few words of Hindi.
+The soldiers had taught Trent absolutely nothing useful in Mongolian.
+One morning, the Khan summoned him.
+The interpreter said:
+“The Khan wishes to know if your homeland possesses other wonders.”
+Trent thought about it.
+He thought about smartphones.
+He thought about airplanes.
+He thought about the internet.
+He thought about UPI.
+He thought about the fact that he had no idea how to explain any of these things.
+He said:
+“Sir, we have Swiggy.”
+The interpreter stopped.
+The Khan waited.
+Trent continued.
+“Food delivery. You order food, and someone brings it to you.”
+The interpreter explained it.
+The Khan was silent for a long time.
+Then he turned to his generals.
+And apparently ordered them to investigate the possibility of creating a system of fast food delivery across the empire.
+History would later record no such system.
+But for approximately six hours, the Mongol Empire seriously considered it.`],
+["Chapter 7: Return to Kokrajhar",`On the seventh day, Trent woke up beside a rock.
+The desert was silent.
+No horses.
+No soldiers.
+No Khan.
+Just the sun, the sand, and a familiar plastic bottle lying beside him.
+He looked at it.
+Bisleri.
+₹20.
+He screamed.
+Then he noticed his phone.
+It was at 1%.
+He opened the gallery.
+There were 47 photos.
+Some were blurry.
+Some showed horses.
+Some showed tents.
+One showed Genghis Khan holding a Parle-G biscuit.
+And one was a selfie of Trent, Genghis Khan, and a general who looked deeply uncomfortable.
+Trent immediately opened the last picture.
+He stared.
+“NO WAY.”
+A notification appeared.
+Welcome to Kokrajhar.
+He was standing near a familiar road.
+His phone regained network.
+The date read:
+29 November 2016.
+He had been gone for seven days.
+He walked into a nearby shop.
+Bought a cold drink.
+Sat down.
+And said:
+“Never going to the Gobi again.”`],
+["Epilogue: 800 Years Later",`Somewhere in Mongolia, archaeologists discovered an ancient scroll.
+It contained references to a mysterious foreign man called Trent of Kokrajhar.
+The scroll described him as:
+The man who carried a glass vessel of eternal water, summoned light from a black rectangle, and fed the Khan a magical grain biscuit.
+In a museum, the artifact was labelled:
+THE PARLE-G OF DESTINY — MONGOLIAN IMPERIAL PERIOD
+Historians argued about it for decades.
+Some believed Trent was real.
+Others believed he was a myth.
+One historian eventually discovered a photograph.
+A blurry selfie.
+Genghis Khan.
+A Mongol general.
+And a random Assamese dude in slippers.
+The historian looked at it for 20 seconds.
+Closed the laptop.
+And said:
+“Yeah, I’m not getting paid enough for this.”`]];
+const $=id=>document.getElementById(id),st=$("story"),toc=$("toc");
+C.forEach(([t,b],i)=>{
+  const s=document.createElement("section");s.id="c"+i;
+  let h=`<h2>${t}</h2>`,ul=false;
+  b.split("\n").forEach(l=>{
+    if(l.startsWith("- ")){h+=(ul?"":"<ul>")+`<li>${l.slice(2)}</li>`;ul=true;return}
+    if(ul){h+="</ul>";ul=false}
+    h+=l[0]==="“"?`<p class="say">${l}</p>`:/^[A-Z0-9 :—-]{12,}\.?$/.test(l)?`<p class="big">${l}</p>`:`<p>${l}</p>`;
+  });
+  if(ul)h+="</ul>";
+  if(i===C.length-1)h+='<p class="end">THE END.</p>';
+  s.innerHTML=h;st.appendChild(s);
+  const a=document.createElement("a");a.href="#c"+i;a.textContent=t.split(":")[0];a.title=t;toc.appendChild(a);
+});
+function upd(){
+  const m=document.documentElement.scrollHeight-innerHeight,p=m>0?Math.min(1,scrollY/m):0;
+  const b=Math.max(1,Math.round(13-p*12));
+  $("pct").textContent=b+"%";$("fill").style.width=(b/13*100)+"%";$("cell").classList.toggle("low",b<=4);
+}
+addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+</script>
+</body>
+</html>
